@@ -4,23 +4,23 @@ const CLUBS = { mohammedia: 'Mohammedia', cfc: 'CFC', roudani: 'Roudani' };
 // Ce qui ne vient pas du planning : clubs, photo et petite phrase.
 // Un coach avec photo reste affiché dans tous ses clubs, même une semaine sans créneau dans l'un d'eux.
 const FICHES = {
-  'Manuel': { clubs: 'mohammedia', photo: 'manuel', mot: 'Renforcement et cardio, avec le sourire du début à la fin.' },
+  'Manuel': { clubs: 'mohammedia', photo: 'manuel', mot: 'Un objectif, un plan, des résultats.', bio: 'Perte de poids, force, remise en forme ou HYROX : chaque programme est construit sur mesure, avec un suivi constant de la première séance à l\'objectif atteint.' },
   'Youssef Tourabi': { clubs: 'mohammedia', photo: 'youssef', mot: 'Perte de poids et condition physique, à ton rythme.' },
   'Mohamed Sibgha': { clubs: 'mohammedia', photo: 'sibgha', mot: 'Prise de muscle et technique, un mouvement après l\'autre.' },
   'Moncef': { clubs: 'mohammedia', mot: 'Cardio et renforcement, pour tenir sur la durée.' },
-  'Chaymae': { clubs: 'mohammedia', f: 1, mot: 'Silhouette, tonus et énergie, dans la bonne humeur.' },
-  'Ilyas': { clubs: 'mohammedia', mot: 'Brûler des calories et gagner en tonus à chaque séance.' },
-  'Abuali': { clubs: 'mohammedia roudani', mot: 'Force et technique, pour soulever plus et mieux.' },
+  'Chaymae': { clubs: 'mohammedia', photo: 'chaymae', f: 1, mot: 'Silhouette, tonus et énergie, dans la bonne humeur.' },
+  'Ilyas': { clubs: 'mohammedia', photo: 'ilyas', mot: 'Brûler des calories et gagner en tonus à chaque séance.' },
+  'Abuali': { clubs: 'mohammedia roudani', photo: 'abuali', mot: 'Force et technique, pour soulever plus et mieux.' },
   'Mohamed': { clubs: 'cfc mohammedia', photo: 'mohamed', nom: 'Mabkhout', mot: 'Remise en forme ou performance, toujours avec un plan clair.' },
   'Meryem': { clubs: 'cfc roudani', avant: 1, photo: 'meryem', f: 1, mot: 'Posture, renforcement et mobilité, pour mieux bouger.' },
   'Mustapha': { clubs: 'cfc', photo: 'mustapha', mot: 'Force, souplesse et discipline, pour progresser vraiment.' },
   'Othmane Boumlal': { clubs: 'cfc', mot: 'Prise de muscle ou perte de poids, un objectif à la fois.' },
-  'Omar Galil': { clubs: 'cfc', mot: 'Perte de poids et tonus, avec un cap pour chaque semaine.' },
+  'Omar Galil': { clubs: 'cfc', photo: 'omar', mot: 'Perte de poids et tonus, avec un cap pour chaque semaine.' },
   'Soufiane': { clubs: 'cfc', nom: 'Zalik', mot: 'Souffle, force et endurance, pour aller plus loin.' },
   'Hasnae': { clubs: 'cfc', f: 1, mot: 'Tonus, mobilité et équilibre, tout en douceur.' },
-  'Oussama': { clubs: 'roudani', photo: 'oussama', mot: 'Reprendre le sport ou passer un cap, en toute confiance.' },
-  'Samir': { clubs: 'roudani', photo: 'samir', mot: 'Remise en forme et renforcement, étape par étape.' },
-  'Soufiane Boxe': { clubs: 'roudani', photo: 'soufiane', nom: 'Boxe', mot: 'Cardio, force et confiance en toi.' },
+  'Oussama': { clubs: 'roudani', photo: 'oussama', mot: 'Perte de graisse, prise de muscle et de force, remise en forme.', bio: 'Athlète hybride (muscu, course, HYROX) et coach certifié, je vis avec un diabète de type 1 depuis plus de 15 ans, et ça ne m\'a jamais arrêté. Tu n\'as plus de résultats ou tu n\'oses pas commencer ? Je t\'accompagne pas à pas, à ton rythme, jusqu\'à ton objectif.' },
+  'Samir': { clubs: 'roudani', photo: 'samir', mot: 'Force, condition physique et performance athlétique.', bio: 'Je commence par une évaluation individuelle, puis je construis un coaching personnalisé avec un suivi adapté à tes objectifs, du muscle à la perte de graisse.' },
+  'Soufiane Boxe': { clubs: 'roudani', photo: 'soufiane', nom: 'Boxe', mot: 'Préparation physique et sports de combat.', bio: 'Un accompagnement personnalisé pour gagner en performance, transformer ton physique et atteindre tes objectifs.' },
   'Kevin': { clubs: 'cfc roudani', photo: 'kevin', mot: 'Prise de muscle et performance, sans perdre de temps.' },
   'Ayat': { clubs: 'roudani', f: 1, mot: 'Reprise du sport et renforcement, pas à pas.' },
   'Chaima': { clubs: 'cfc roudani', f: 1, mot: 'Remise en forme et énergie, semaine après semaine.' },
@@ -85,7 +85,7 @@ function equipe(D, club) {
     const f = FICHES[id] || {}, [prenom, ...reste] = id.split(' ');
     const jours = [...new Set(D.shifts.filter((s) => s.coach === id).map((s) => s.date))].sort().map((date) => ({ date, heures: creneaux(D, id, date) })).filter((j) => j.heures.length);
     const present = D.shifts.some((s) => s.coach === id && s.date === n.date && n.min >= s.debut * 60 && n.min < s.fin * 60);
-    return { id, prenom, reste: f.nom || reste.join(' '), photo: f.photo, f: f.f, mot: f.mot || '', jours, present, avant: f.avant };
+    return { id, prenom, reste: f.nom || reste.join(' '), photo: f.photo, f: f.f, mot: f.mot || '', bio: f.bio || '', jours, present, avant: f.avant };
   }).filter((c) => c.jours.length || c.photo);
   for (const c of L.filter((c) => c.reste && L.some((x) => x !== c && x.prenom === c.prenom))) c.prenom += ` ${c.reste[0]}.`;
   for (const c of L) c.cle = cle(c.id);
@@ -131,7 +131,7 @@ function vueCoach(club, c) {
   if (!c.jours.length) {
     const a = c.ailleurs;
     app.innerHTML = `<div class="page"><div class="duo"><div class="photo"><a class="rond" href="#${club}" aria-label="Retour aux coachs">${RE}</a>${img(c, `${c.prenom}, coach Falcon Trainer`)}</div>
-    <div class="fiche"><div><h1>${h(c.prenom)}</h1><p class="sp">${h(c.mot)}</p></div><div><h2>Pas de créneau à ${CLUBS[club]}</h2><p class="note">${a ? `Ses prochains horaires ici arrivent bientôt. En attendant, tu peux réserver avec ${h(c.prenom)} à ${CLUBS[a.club]}, ${quand(a.date)} dès ${hm(a.heures[0])}.` : 'Ses prochains horaires arrivent bientôt.'}</p></div>
+    <div class="fiche"><div><h1>${h(c.prenom)}</h1><p class="sp">${h(c.mot)}</p>${c.bio ? `<p class="bio">${h(c.bio)}</p>` : ''}</div><div><h2>Pas de créneau à ${CLUBS[club]}</h2><p class="note">${a ? `Ses prochains horaires ici arrivent bientôt. En attendant, tu peux réserver avec ${h(c.prenom)} à ${CLUBS[a.club]}, ${quand(a.date)} dès ${hm(a.heures[0])}.` : 'Ses prochains horaires arrivent bientôt.'}</p></div>
     <div class="pile">${a ? `<a class="cta" href="#${a.club}-${c.cle}">Voir ses créneaux à ${CLUBS[a.club]}</a>` : ''}<a class="cta vide" href="#${club}">Voir les autres coachs</a></div></div></div></div>`;
     return;
   }
@@ -139,7 +139,7 @@ function vueCoach(club, c) {
   if (!j) { j = c.jours[0]; S.date = j.date; S.heure = null; }
   if (!j.heures.includes(S.heure)) S.heure = null;
   app.innerHTML = `<div class="page"><div class="duo"><div class="photo"><a class="rond" href="#${club}" aria-label="Retour aux coachs">${RE}</a>${c.present ? '<span class="pastille">Sur le plateau</span>' : ''}${img(c, `${c.prenom}, coach Falcon Trainer`)}</div>
-  <div class="fiche"><div><h1>${h(c.prenom)}</h1><p class="sp">${h(c.mot)}</p></div>
+  <div class="fiche"><div><h1>${h(c.prenom)}</h1><p class="sp">${h(c.mot)}</p>${c.bio ? `<p class="bio">${h(c.bio)}</p>` : ''}</div>
   <div><h2>Choisis ton créneau</h2><div class="jours" role="group" aria-label="Jour">${c.jours.map((x) => `<button class="puce" data-date="${x.date}" aria-pressed="${x === j}">${court(x.date)}</button>`).join('')}</div>
   <div class="heures" role="group" aria-label="Heure">${j.heures.map((m) => `<button data-heure="${m}" aria-pressed="${m === S.heure}">${hm(m)}</button>`).join('')}</div></div>
   <div><h2>Ton bilan</h2><p class="note">Un échange sur ton objectif, quelques tests simples sur le plateau, puis un plan d'entraînement pensé pour toi. 30 minutes, offert.</p></div>
