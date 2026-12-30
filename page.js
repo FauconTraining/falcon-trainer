@@ -16,7 +16,7 @@ const FICHES = {
   'Mustapha': { clubs: 'cfc', photo: 'mustapha', mot: 'Force, souplesse et discipline, pour progresser vraiment.' },
   'Othmane Boumlal': { clubs: 'cfc', mot: 'Prise de muscle ou perte de poids, un objectif à la fois.' },
   'Omar Galil': { clubs: 'cfc', photo: 'omar', mot: 'Perte de poids et tonus, avec un cap pour chaque semaine.' },
-  'Soufiane': { clubs: 'cfc', nom: 'Zalik', mot: 'Souffle, force et endurance, pour aller plus loin.' },
+  'Soufiane': { clubs: 'cfc', photo: 'zalik', nom: 'Zalik', mot: 'Souffle, force et endurance, pour aller plus loin.' },
   'Hasnae': { clubs: 'cfc', f: 1, mot: 'Tonus, mobilité et équilibre, tout en douceur.' },
   'Oussama': { clubs: 'roudani', photo: 'oussama', mot: 'Perte de graisse, prise de muscle et de force, remise en forme.', bio: 'Athlète hybride (muscu, course, HYROX) et coach certifié, je vis avec un diabète de type 1 depuis plus de 15 ans, et ça ne m\'a jamais arrêté. Tu n\'as plus de résultats ou tu n\'oses pas commencer ? Je t\'accompagne pas à pas, à ton rythme, jusqu\'à ton objectif.' },
   'Samir': { clubs: 'roudani', photo: 'samir', mot: 'Force, condition physique et performance athlétique.', bio: 'Je commence par une évaluation individuelle, puis je construis un coaching personnalisé avec un suivi adapté à tes objectifs, du muscle à la perte de graisse.' },
